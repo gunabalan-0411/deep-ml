@@ -11,7 +11,8 @@ def transform_matrix(A, T, S) -> torch.Tensor:
     S_t = torch.as_tensor(S, dtype=torch.float)
     # Your implementation here
     # Invertible if Determinant of a matrix is non zero
-    if torch.linalg.det(T) and torch.linalg.det(S):
+    if torch.linalg.det(T_t) != 0 and torch.linalg.det(S_t) != 0:
         T_inv = torch.linalg.inv(T_t)
-        return T_inv @ A_t @ S_t 
-    return -1
+        A_tran = T_inv @ A_t @ S_t
+        return torch.round(A_tran * 1000) / 1000
+    return torch.tensor(-1.0)
